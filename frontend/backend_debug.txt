@@ -1,0 +1,2 @@
+Backend Started
+Processes: ['System Idle Process', 'System', '', 'Registry', 'Antigravity.exe', 'taskhostw.exe', 'electron.exe', 'smss.exe', 'RuntimeBroker.exe', 'Discord.exe', 'csrss.exe', 'wininit.exe', 'svchost.exe', 'services.exe', 'LsaIso.exe', 'svchost.exe', 'lsass.exe', 'svchost.exe', 'svchost.exe', 'svchost.exe']

@@ -1,0 +1,85 @@
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - utils.py
+Process: electron.exe | Title: GameSense AI
+Process: electron.exe | Title: GameSense AI
+Process: electron.exe | Title: GameSense AI
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: electron.exe | Title: GameSense AI
+Process: electron.exe | Title: GameSense AI
+Process: electron.exe | Title: GameSense AI
+Process: electron.exe | Title: GameSense AI
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: explorer.exe | Title: Task Switching
+Process: RobloxPlayerBeta.exe | Title: Roblox
+Process: electron.exe | Title: GameSense AI
+Process: electron.exe | Title: GameSense AI
+Process: electron.exe | Title: GameSense AI
+Process: electron.exe | Title: GameSense AI
+Process: electron.exe | Title: GameSense AI
+Process: electron.exe | Title: GameSense AI
+Process: RobloxPlayerBeta.exe | Title: Roblox
+Process: electron.exe | Title: GameSense AI
+Process: electron.exe | Title: GameSense AI
+Process: electron.exe | Title: GameSense AI
+Process: electron.exe | Title: GameSense AI
+Process: electron.exe | Title: GameSense AI
+Process: electron.exe | Title: GameSense AI
+Process: SnippingTool.exe | Title: Snipping Tool Overlay
+Process: electron.exe | Title: GameSense AI
+Process: electron.exe | Title: GameSense AI
+Process: electron.exe | Title: GameSense AI
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: electron.exe | Title: GameSense AI
+Process: RobloxPlayerBeta.exe | Title: Roblox
+Process: explorer.exe | Title: Task Switching
+Process: explorer.exe | Title: Task Switching
+Process: explorer.exe | Title: Task Switching
+Process: explorer.exe | Title: Task Switching
+Process: electron.exe | Title: GameSense AI
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: RobloxPlayerBeta.exe | Title: Roblox
+Process: RobloxPlayerBeta.exe | Title: Roblox
+Process: RobloxPlayerBeta.exe | Title: Roblox
+Process: RobloxPlayerBeta.exe | Title: Roblox
+Process: RobloxPlayerBeta.exe | Title: Roblox
+Process: RobloxPlayerBeta.exe | Title: Roblox
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt
+Process: Antigravity.exe | Title: 4. GameVault - Antigravity - debug_log.txt

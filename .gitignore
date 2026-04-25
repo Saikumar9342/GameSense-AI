@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+diag_roblox.py
+check_ids.py
+find_mastery.py
+check_roblox_state.py
+node_modules/
+.DS_Store
+*.log

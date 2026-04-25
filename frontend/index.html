@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameSense AI</title>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body class="theme-default">
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    <div class="app-container">
+        <div class="glass-orb orb-1"></div>
+        <div class="glass-orb orb-2"></div>
+        <div class="glass-orb orb-3"></div>
+        
+        <div class="drag-region"></div>
+        <header>
+            <div class="logo">
+                <div class="logo-box">
+                    <span class="logo-text">GS</span>
+                </div>
+                <h1>GameSense <span>AI</span></h1>
+            </div>
+            <div class="window-controls">
+                <div class="control-btns">
+                    <button id="minimize-btn" class="win-btn" title="Minimize">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    </button>
+                    <button id="close-btn" class="win-btn close" title="Close">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="main-card">
+                <div class="top-row">
+                    <div class="agent-info">
+                        <div class="agent-avatar-container">
+                            <div class="agent-avatar">
+                                <div class="eye left"></div>
+                                <div class="eye right"></div>
+                                <div class="scanner"></div>
+                            </div>
+                        </div>
+                        <div class="agent-text">
+                            <div class="agent-badge">
+                                <span class="pulse-ring"></span>
+                                AGENT V-1
+                            </div>
+                            <div class="agent-status" id="agent-status">INITIALIZING...</div>
+                        </div>
+                    </div>
+                    <div class="timer" id="session-timer">00:00:00</div>
+                </div>
+
+                <div class="neural-map-container">
+                    <div class="neural-grid"></div>
+                    <div class="neural-scan-line"></div>
+                </div>
+
+                <div class="display-area">
+                    <div class="confidence-container">
+                        <div class="confidence-label">NEURAL CONFIDENCE</div>
+                        <div class="confidence-bar">
+                            <div id="confidence-fill" class="confidence-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <h2 id="game-title">SCANNING...</h2>
+                    <div class="status-pill" id="status-pill">
+                        <div class="pulse-dot"></div>
+                        <span id="game-status">Searching Systems</span>
+                    </div>
+                </div>
+
+                <div class="neural-console">
+                    <div class="console-header">AI AGENT ACTIVITY LOG</div>
+                    <div id="neural-logs" class="neural-logs">
+                        <div class="log-entry">> Initializing Neural Engine...</div>
+                        <div class="log-entry">> Scanning for active window patterns...</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <div class="theme-toggle">
+                    <button class="theme-btn active" data-theme="default" title="Midnight">
+                        <div class="color-swatch midnight"></div>
+                    </button>
+                    <button class="theme-btn" data-theme="emerald" title="Emerald">
+                        <div class="color-swatch emerald"></div>
+                    </button>
+                    <button class="theme-btn" data-theme="cyber" title="Cyber">
+                        <div class="color-swatch cyber"></div>
+                    </button>
+                    <button class="theme-btn" data-theme="onyx" title="Onyx">
+                        <div class="color-swatch onyx"></div>
+                    </button>
+                </div>
+                <div class="dot"></div>
+                <span>PHASE 1 ENGINE</span>
+                <div class="dot"></div>
+                <span>REAL-TIME ANALYSIS</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
