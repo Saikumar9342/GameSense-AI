@@ -38,24 +38,15 @@
             </div>
         </header>
 
-        <main>
-            <div class="main-card">
-                <div class="top-row">
-                    <div class="agent-info">
-                        <div class="agent-avatar-container">
-                            <div class="agent-avatar">
-                                <div class="eye left"></div>
-                                <div class="eye right"></div>
-                                <div class="scanner"></div>
-                            </div>
-                        </div>
-                        <div class="agent-text">
-                            <div class="agent-badge">
-                                <span class="pulse-ring"></span>
-                                AGENT V-1
-                            </div>
-                            <div class="agent-status" id="agent-status">INITIALIZING...</div>
-                        </div>
+        <main class="main-content">
+            <div class="agent-status-card">
+                <div class="agent-header">
+                    <div class="agent-avatar-container">
+                        <div class="agent-avatar">🤖</div>
+                    </div>
+                    <div class="agent-text">
+                        <div class="agent-badge">AGENT V-1</div>
+                        <div class="agent-status" id="agent-status">TARGET LOCKED</div>
                     </div>
                     <div class="timer" id="session-timer">00:00:00</div>
                 </div>
@@ -83,7 +74,22 @@
                     <div class="console-header">AI AGENT ACTIVITY LOG</div>
                     <div id="neural-logs" class="neural-logs">
                         <div class="log-entry">> Initializing Neural Engine...</div>
-                        <div class="log-entry">> Scanning for active window patterns...</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="codes-card">
+                <div class="codes-header">
+                    <div class="codes-title">🎁 GIFT CODE VAULT</div>
+                    <button class="discord-btn" id="discord-login">
+                        <img src="https://assets-global.website-files.com/6257adef93467e05d00d97f2/636e0a6a49cf127bf92de1e2_icon_clyde_blurple_RGB.png" alt="Discord">
+                        Connect Discord
+                    </button>
+                </div>
+                <div class="codes-list" id="codes-list">
+                    <div class="code-placeholder">
+                        <div class="placeholder-icon">🔍</div>
+                        <div class="placeholder-text">Waiting for game detection...</div>
                     </div>
                 </div>
             </div>
@@ -106,9 +112,9 @@
                     </button>
                 </div>
                 <div class="dot"></div>
-                <span>PHASE 1 ENGINE</span>
+                <span>PHASE 2: CODE VAULT</span>
                 <div class="dot"></div>
-                <span>REAL-TIME ANALYSIS</span>
+                <span>REAL-TIME SCRAPING</span>
             </div>
         </footer>
     </div>

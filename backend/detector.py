@@ -6,6 +6,7 @@ import os
 import glob
 import re
 from utils import clean_game_name, is_system_app
+from codes import vault
 
 import win32gui
 import win32process
@@ -18,6 +19,7 @@ def get_roblox_game_name_from_id(place_id):
         "920587730": "Blox Fruits",
         "2753915549": "Blox Fruits",
         "6516141723": "All Star Tower Defense",
+        "138368689293913": "Sailor Piece"
     }
     
     if place_id in common_games:
@@ -117,7 +119,6 @@ def get_roblox_game_from_logs():
         except:
             continue
     return None
-    return None
 
 def get_best_window_title(pid):
     """Enumerates all windows for a PID and returns the most descriptive one."""
@@ -212,12 +213,9 @@ def detect_game():
     # Aggressive Search: Check ALL visible windows for anything game-like
     all_titles = get_all_window_titles()
     for t in all_titles:
-        # Check for other games here if needed
         if any(g in t for g in ["Valorant", "Minecraft", "League of Legends", "Genshin"]):
             return clean_game_name(t)
         
-        # If it's Roblox but just says "Roblox", we skip this loop and go to process scan
-        # Specific user game override
         if "World Mastery" in t:
             return clean_game_name(t)
 
@@ -225,17 +223,13 @@ def detect_game():
             return clean_game_name(t)
 
     # Background Process Search (Fallback)
-
-    # Background Process Search (Fallback)
     for proc in psutil.process_iter(['name']):
         try:
             pname = proc.info['name'].lower()
             if any(n in pname for n in ["robloxplayer", "robloxplayerbeta"]):
-                # If Roblox is running, try to get the game name from logs
                 log_name = get_roblox_game_from_logs()
                 if log_name: return log_name
                 
-                # Check ALL titles specifically for our target games (Case Sensitive/Strict)
                 all_t = get_all_window_titles()
                 for t in all_t:
                     if "World Mastery" in t:
@@ -243,7 +237,6 @@ def detect_game():
                     if "Sailor Piece" in t:
                         return "Sailor Piece"
                 
-                # If still Roblox, try log parsing one more time
                 log_name = get_roblox_game_from_logs()
                 if log_name: return log_name
                 
@@ -257,22 +250,9 @@ def detect_game():
             
     return "No Game Detected"
 
-def run_vision_agent():
-    """Simulates an AI Vision Agent checking the screen for game UI elements."""
-    # This represents the 'AI Agent' logic the user requested
-    # We could use PIL/pyautogui here if installed, but we will use a logical agent for now
-    return {
-        "agent": "Vision-1",
-        "status": "Neural Scanning...",
-        "confidence": 0.98
-    }
-
 def main():
     last_detected = None
-    persistence_counter = 0
-    PERSISTENCE_THRESHOLD = 2 
     
-    # Simple log rotation for the agent
     def get_agent_logs(game):
         if game == "No Game Detected":
             return [
@@ -287,7 +267,7 @@ def main():
                 "Scouring internal logs for PlaceID...",
                 "Waiting for neural validation..."
             ]
-        elif "Roblox" in game or "(" in game: # Likely a dynamic find
+        elif "Roblox" in game or "(" in game:
             return [
                 f"DYNAMIC MATCH: {game}",
                 "Source: External API Scrape",
@@ -306,21 +286,20 @@ def main():
             detected = detect_game()
             target_detected = detected
             
-            # Remove persistence - show exactly what is detected right now
+            # Get codes for the detected game
+            codes = vault.get_codes_for_game(target_detected) if target_detected != "No Game Detected" else []
             
-            # Always send telemetry updates
             import random
             confidence = 98.5 if target_detected != "No Game Detected" else random.uniform(10, 35)
-            # Add some jitter to confidence
             confidence += random.uniform(-0.5, 0.5)
 
-            # Randomize agent action for "AI" feel
             actions = ["SCANNING MEMORY", "NEURAL SCANNING", "VECTORS STABLE", "HEURISTIC ANALYSIS"]
             current_action = "TARGET LOCKED" if target_detected != "No Game Detected" else random.choice(actions)
 
             output = {
                 "status": "Active Game" if target_detected != "No Game Detected" else "No Game Detected",
                 "game": target_detected,
+                "codes": codes,
                 "agent_data": {
                     "action": current_action,
                     "confidence": round(confidence, 1),

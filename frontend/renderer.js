@@ -1,4 +1,4 @@
-const { ipcRenderer } = require('electron');
+const { ipcRenderer, shell } = require('electron');
 
 // UI Elements
 const gameTitle = document.getElementById('game-title');
@@ -10,12 +10,14 @@ const timerDisplay = document.getElementById('session-timer');
 const closeBtn = document.getElementById('close-btn');
 const minimizeBtn = document.getElementById('minimize-btn');
 const themeBtns = document.querySelectorAll('.theme-btn');
-const refreshBtn = document.getElementById('refresh-btn');
+const codesList = document.getElementById('codes-list');
+const discordBtn = document.getElementById('discord-login');
 const neuralGrid = document.querySelector('.neural-grid');
 
 let sessionStartTime = null;
 let timerInterval = null;
 let lastStatus = 'Scanning...';
+let currentCodes = [];
 
 // AI Agent Personality
 const AI_LOG_MESSAGES = [
@@ -67,6 +69,58 @@ function addNeuralLog(message) {
     }
 }
 
+function renderCodes(codes) {
+    // If codes haven't changed, don't re-render
+    if (JSON.stringify(codes) === JSON.stringify(currentCodes)) return;
+    currentCodes = codes;
+
+    if (!codes || codes.length === 0) {
+        codesList.innerHTML = `
+            <div class="code-placeholder">
+                <div class="placeholder-icon">🔍</div>
+                <div class="placeholder-text">Waiting for game detection...</div>
+            </div>
+        `;
+        return;
+    }
+
+    codesList.innerHTML = '';
+    codes.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'code-item';
+        
+        // Handle scanning state
+        const isScanning = item.status === 'SCANNING';
+        
+        card.innerHTML = `
+            <div class="code-value-row">
+                <div class="code-text">${item.code}</div>
+                <button class="copy-btn" onclick="copyCode('${item.code}', this)">${isScanning ? 'WAITING' : 'COPY'}</button>
+            </div>
+            <div class="code-desc">${item.reward}</div>
+            <div class="code-meta">
+                <span>STATUS: ${item.status}</span>
+                <span>${item.source}</span>
+            </div>
+        `;
+        codesList.appendChild(card);
+    });
+}
+
+// Exposed to window for onclick
+window.copyCode = (text, btn) => {
+    if (text === 'SEARCHING') return;
+    navigator.clipboard.writeText(text);
+    const originalText = btn.innerText;
+    btn.innerText = 'COPIED!';
+    btn.style.color = '#22c55e';
+    setTimeout(() => {
+        btn.innerText = originalText;
+        btn.style.color = '';
+    }, 2000);
+    addNeuralLog(`CODE COPIED TO CLIPBOARD: ${text}`);
+};
+
 function updateAgentTelemetry(data) {
     if (!data) return;
     
@@ -84,8 +138,13 @@ function updateAgentTelemetry(data) {
         }
     }
 
+    // Update Codes
+    if (data.codes) {
+        renderCodes(data.codes);
+    }
+
     // Random AI flavor
-    if (Math.random() > 0.85) {
+    if (Math.random() > 0.95) {
         const randomMsg = AI_LOG_MESSAGES[Math.floor(Math.random() * AI_LOG_MESSAGES.length)];
         addNeuralLog(randomMsg);
     }
@@ -94,6 +153,23 @@ function updateAgentTelemetry(data) {
 // Window Controls
 closeBtn.addEventListener('click', () => ipcRenderer.send('close-app'));
 minimizeBtn.addEventListener('click', () => ipcRenderer.send('minimize-window'));
+
+// Discord Login Mock
+discordBtn.addEventListener('click', () => {
+    addNeuralLog("OPENING DISCORD OAUTH GATEWAY...");
+    // In a real app, this would open a browser window for OAuth
+    // For now, we simulate the connection
+    discordBtn.innerHTML = "<span>Syncing...</span>";
+    discordBtn.style.opacity = "0.7";
+    
+    setTimeout(() => {
+        discordBtn.innerHTML = "CONNECTED";
+        discordBtn.style.background = "#22c55e";
+        discordBtn.style.opacity = "1";
+        addNeuralLog("DISCORD ACCOUNT LINKED: GS_USER_1");
+        addNeuralLog("FETCHING COPIED CODES FROM COMMUNITY CHANNELS...");
+    }, 2000);
+});
 
 // Theme Logic
 themeBtns.forEach(btn => {
@@ -108,16 +184,6 @@ themeBtns.forEach(btn => {
     });
 });
 
-// Force Refresh
-if (refreshBtn) {
-    refreshBtn.addEventListener('click', () => {
-        refreshBtn.classList.add('spinning');
-        ipcRenderer.send('force-refresh');
-        addNeuralLog("MANUAL NEURAL RE-SYNC INITIATED");
-        setTimeout(() => refreshBtn.classList.remove('spinning'), 1000);
-    });
-}
-
 // Load Persisted Theme
 const savedTheme = localStorage.getItem('gs-theme');
 if (savedTheme) {
@@ -131,12 +197,12 @@ ipcRenderer.on('game-update', (event, data) => {
 
     if (!data || !data.game || data.game === 'No Game Detected') {
         if (lastStatus !== 'No Game Detected') {
-            gameTitle.innerText = 'SEARCHING...';
-            gameStatus.innerText = 'Neural Scanning';
-            document.querySelector('.status-pill').classList.add('inactive');
-            document.querySelector('.agent-info').classList.remove('scanning');
+            gameTitle.innerText = 'SCANNING...';
+            gameStatus.innerText = 'Searching Systems';
+            document.querySelector('.status-pill').style.opacity = '0.5';
             neuralGrid.style.animationDuration = '20s';
             stopTimer();
+            renderCodes([]);
             lastStatus = 'No Game Detected';
         }
         return;
@@ -146,8 +212,7 @@ ipcRenderer.on('game-update', (event, data) => {
     if (data.game !== lastStatus) {
         gameTitle.innerText = data.game.toUpperCase();
         gameStatus.innerText = 'Live Detection';
-        document.querySelector('.status-pill').classList.remove('inactive');
-        document.querySelector('.agent-info').classList.add('scanning');
+        document.querySelector('.status-pill').style.opacity = '1';
         
         // Speed up grid on detection
         neuralGrid.style.animationDuration = '5s';
@@ -158,5 +223,6 @@ ipcRenderer.on('game-update', (event, data) => {
         lastStatus = data.game;
         addNeuralLog(`TARGET LOCKED: ${data.game}`);
         addNeuralLog("INJECTING TELEMETRY STREAM...");
+        addNeuralLog(`RETRIEVING CODES FOR ${data.game.toUpperCase()}...`);
     }
 });
