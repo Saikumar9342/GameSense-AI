@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GameSense AI</title>
+    <title>Pulse</title>
     <link rel="stylesheet" href="index.css">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+
 </head>
 <body class="theme-default">
     <div class="bg-orbs">
@@ -22,9 +22,9 @@
         <header>
             <div class="logo">
                 <div class="logo-box">
-                    <span class="logo-text">GS</span>
+                    <span class="logo-text" aria-hidden="true">P</span>
                 </div>
-                <h1>GameSense <span>AI</span></h1>
+                <h1 id="brand-name">Pulse</h1>
             </div>
             <div class="window-controls">
                 <div class="control-btns">
@@ -42,53 +42,44 @@
             <div class="agent-status-card">
                 <div class="agent-header">
                     <div class="agent-avatar-container">
-                        <div class="agent-avatar">🤖</div>
+                        <div class="agent-avatar" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></svg></div>
                     </div>
                     <div class="agent-text">
-                        <div class="agent-badge">AGENT V-1</div>
-                        <div class="agent-status" id="agent-status">TARGET LOCKED</div>
+                        <div class="agent-badge">LOCAL DETECTOR</div>
+                        <div class="agent-status" id="agent-status">Waiting for detector</div>
                     </div>
                     <div class="timer" id="session-timer">00:00:00</div>
                 </div>
 
-                <div class="neural-map-container">
+                <div class="neural-map-container" aria-hidden="true">
                     <div class="neural-grid"></div>
                     <div class="neural-scan-line"></div>
                 </div>
 
                 <div class="display-area">
-                    <div class="confidence-container">
-                        <div class="confidence-label">NEURAL CONFIDENCE</div>
-                        <div class="confidence-bar">
-                            <div id="confidence-fill" class="confidence-fill" style="width: 0%"></div>
-                        </div>
-                    </div>
-                    <h2 id="game-title">SCANNING...</h2>
+                    <h2 id="game-title">Waiting for detector</h2>
                     <div class="status-pill" id="status-pill">
                         <div class="pulse-dot"></div>
-                        <span id="game-status">Searching Systems</span>
+                        <span id="game-status">No detector result yet</span>
                     </div>
                 </div>
 
                 <div class="neural-console">
-                    <div class="console-header">AI AGENT ACTIVITY LOG</div>
+                    <div class="console-header">LOCAL ACTIVITY</div>
                     <div id="neural-logs" class="neural-logs">
-                        <div class="log-entry">> Initializing Neural Engine...</div>
+                        <div class="log-entry">> Waiting for a local detection event.</div>
                     </div>
                 </div>
             </div>
 
             <div class="codes-card">
                 <div class="codes-header">
-                    <div class="codes-title">🎁 GIFT CODE VAULT</div>
-                    <button class="discord-btn" id="discord-login">
-                        <img src="https://assets-global.website-files.com/6257adef93467e05d00d97f2/636e0a6a49cf127bf92de1e2_icon_clyde_blurple_RGB.png" alt="Discord">
-                        Connect Discord
-                    </button>
+                    <div class="codes-title">CODE LISTINGS</div>
+                    <button class="discord-btn" id="discord-login" disabled title="Discord OAuth is not implemented">Discord unavailable</button>
                 </div>
                 <div class="codes-list" id="codes-list">
                     <div class="code-placeholder">
-                        <div class="placeholder-icon">🔍</div>
+                        <div class="placeholder-icon" aria-hidden="true">...</div>
                         <div class="placeholder-text">Waiting for game detection...</div>
                     </div>
                 </div>
@@ -112,9 +103,9 @@
                     </button>
                 </div>
                 <div class="dot"></div>
-                <span>PHASE 2: CODE VAULT</span>
+                <span>LOCAL DESKTOP</span>
                 <div class="dot"></div>
-                <span>REAL-TIME SCRAPING</span>
+                <span>CODES UNVERIFIED</span>
             </div>
         </footer>
     </div>

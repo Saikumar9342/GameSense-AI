@@ -1,0 +1,23 @@
+import { makePulseConsumer, fallback } from './pulse-brand.mjs';
+import assert from 'node:assert/strict';
+const product = {...fallback,displayName:'Pulse Studio'};
+const json = {schemaVersion:1,revision:1,publishedAt:new Date().toISOString(),products:{pulse:product}};
+let calls=0;
+let response = () => new Response(JSON.stringify(json),{headers:{'content-type':'application/json'}});
+const consumer=makePulseConsumer(async (url,opts)=>{
+  assert.equal(url,'https://anithix-studio.netlify.app/api/brand/v1');
+  assert.equal(opts.credentials,'omit'); assert.equal(opts.redirect,'error');
+  assert.equal(opts.method,'GET');calls++;return response();
+});
+assert.equal(consumer.initial().source,'fallback');
+const result = await consumer.refresh();assert.equal(result.revision,1);assert.equal(result.product.displayName,'Pulse Studio');
+assert.equal((await consumer.refresh()).source,'cache');assert.equal(calls,1);
+response=()=>new Response('x'.repeat(200001),{headers:{'content-type':'application/json'}});
+assert.equal((await consumer.refresh({force:true})).revision,1);
+response=()=>new Response(JSON.stringify({...json,revision:2,products:{pulse:{...product,extra:'bad'}}}),{headers:{'content-type':'application/json'}});
+assert.equal((await consumer.refresh({force:true})).revision,1);
+response=()=>new Response('not json',{status:503});
+assert.equal((await consumer.refresh({force:true})).revision,1);
+const failure=makePulseConsumer(async ()=>{throw Error('network')});
+assert.equal((await failure.refresh()).product.displayName,'Pulse');
+console.log('Pulse consumer: 7 checks passed');

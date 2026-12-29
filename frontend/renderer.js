@@ -1,37 +1,21 @@
-const { ipcRenderer, shell } = require('electron');
+const { ipcRenderer } = require('electron');
 
 // UI Elements
 const gameTitle = document.getElementById('game-title');
 const gameStatus = document.getElementById('game-status');
 const agentStatus = document.getElementById('agent-status');
-const confidenceFill = document.getElementById('confidence-fill');
 const neuralLogs = document.getElementById('neural-logs');
 const timerDisplay = document.getElementById('session-timer');
 const closeBtn = document.getElementById('close-btn');
 const minimizeBtn = document.getElementById('minimize-btn');
 const themeBtns = document.querySelectorAll('.theme-btn');
 const codesList = document.getElementById('codes-list');
-const discordBtn = document.getElementById('discord-login');
 const neuralGrid = document.querySelector('.neural-grid');
 
 let sessionStartTime = null;
 let timerInterval = null;
 let lastStatus = 'Scanning...';
 let currentCodes = [];
-
-// AI Agent Personality
-const AI_LOG_MESSAGES = [
-    "Analyzing visual buffer for game signatures...",
-    "Neural weights synchronized with system processes",
-    "Pattern recognition active: Searching for UI anchors",
-    "Filtering background noise: Windows/System ignored",
-    "Scanning process memory for known game offsets",
-    "Sub-module 'Game-Sense' v2.0 optimized for detection",
-    "Heuristic engine at peak performance",
-    "Cross-referencing telemetry with local database...",
-    "Vsync-aligned neural scan in progress",
-    "GPU-accelerated pattern matching active"
-];
 
 function updateTimer() {
     if (!sessionStartTime) return;
@@ -69,107 +53,42 @@ function addNeuralLog(message) {
     }
 }
 
+const safeText=(v,max=180)=>typeof v==='string'?v.slice(0,max):'';
+const el=(tag,css,content)=>{const n=document.createElement(tag);if(css)n.className=css;if(content!==undefined)n.textContent=content;return n;};
 function renderCodes(codes) {
-    // If codes haven't changed, don't re-render
-    if (JSON.stringify(codes) === JSON.stringify(currentCodes)) return;
-    currentCodes = codes;
-
-    if (!codes || codes.length === 0) {
-        codesList.innerHTML = `
-            <div class="code-placeholder">
-                <div class="placeholder-icon">🔍</div>
-                <div class="placeholder-text">Waiting for game detection...</div>
-            </div>
-        `;
-        return;
+    const list=Array.isArray(codes) ? codes.slice(0,100).filter(x=>x && typeof x==='object').map(x=>({
+      code:safeText(x.code),reward:safeText(x.reward,400),status:safeText(x.status,40),source:safeText(x.source,100)
+    })) : [];
+    if (JSON.stringify(list) === JSON.stringify(currentCodes)) return;
+    currentCodes = list;
+    codesList.replaceChildren();
+    if(!list.length){
+      const placeholder=el('div','code-placeholder');
+      placeholder.append(el('div','placeholder-icon','⌕'),el('div','placeholder-text','No code listings available.'));
+      codesList.appendChild(placeholder);return;
     }
-
-    codesList.innerHTML = '';
-    codes.forEach(item => {
-        const card = document.createElement('div');
-        card.className = 'code-item';
-        
-        // Handle scanning state
-        const isScanning = item.status === 'SCANNING';
-        
-        card.innerHTML = `
-            <div class="code-value-row">
-                <div class="code-text">${item.code}</div>
-                <button class="copy-btn" onclick="copyCode('${item.code}', this)">${isScanning ? 'WAITING' : 'COPY'}</button>
-            </div>
-            <div class="code-desc">${item.reward}</div>
-            <div class="code-meta">
-                <span>STATUS: ${item.status}</span>
-                <span>${item.source}</span>
-            </div>
-        `;
-        codesList.appendChild(card);
-    });
+    for(const item of list){
+      const card=el('div','code-item'), row=el('div','code-value-row');
+      const button=el('button','copy-btn',item.status==='SCANNING'?'Waiting':'Copy');
+      button.type='button';button.disabled=!item.code||item.code==='SEARCHING'||item.status==='SCANNING';
+      button.addEventListener('click',async()=>{
+        try{await navigator.clipboard.writeText(item.code);button.textContent='Copied';addNeuralLog('Code copied.');setTimeout(()=>{button.textContent='Copy'},1800)}
+        catch{button.textContent='Copy failed'}
+      });
+      row.append(el('div','code-text',item.code||'Not available'),button);
+      const meta=el('div','code-meta');meta.append(el('span','',item.status||'Status unavailable'),el('span','',item.source||'Source unavailable'));
+      card.append(row,el('div','code-desc',item.reward),meta);codesList.appendChild(card);
+    }
 }
 
-// Exposed to window for onclick
-window.copyCode = (text, btn) => {
-    if (text === 'SEARCHING') return;
-    navigator.clipboard.writeText(text);
-    const originalText = btn.innerText;
-    btn.innerText = 'COPIED!';
-    btn.style.color = '#22c55e';
-    setTimeout(() => {
-        btn.innerText = originalText;
-        btn.style.color = '';
-    }, 2000);
-    addNeuralLog(`CODE COPIED TO CLIPBOARD: ${text}`);
-};
-
+// Display observed detector outcomes; random neural scores and logs are not shown.
 function updateAgentTelemetry(data) {
-    if (!data) return;
-    
-    if (data.agent_data) {
-        // Update Agent Status Badge
-        if (agentStatus) agentStatus.innerText = data.agent_data.action || 'SCANNING...';
-        
-        // Update Confidence Bar
-        const conf = data.agent_data.confidence || 0;
-        confidenceFill.style.width = `${conf}%`;
-        
-        // Add specific logs if they exist
-        if (data.agent_data.logs) {
-            data.agent_data.logs.forEach(log => addNeuralLog(log));
-        }
-    }
-
-    // Update Codes
-    if (data.codes) {
-        renderCodes(data.codes);
-    }
-
-    // Random AI flavor
-    if (Math.random() > 0.95) {
-        const randomMsg = AI_LOG_MESSAGES[Math.floor(Math.random() * AI_LOG_MESSAGES.length)];
-        addNeuralLog(randomMsg);
-    }
+    if (data && Array.isArray(data.codes)) renderCodes(data.codes);
 }
 
 // Window Controls
 closeBtn.addEventListener('click', () => ipcRenderer.send('close-app'));
 minimizeBtn.addEventListener('click', () => ipcRenderer.send('minimize-window'));
-
-// Discord Login Mock
-discordBtn.addEventListener('click', () => {
-    addNeuralLog("OPENING DISCORD OAUTH GATEWAY...");
-    // In a real app, this would open a browser window for OAuth
-    // For now, we simulate the connection
-    discordBtn.innerHTML = "<span>Syncing...</span>";
-    discordBtn.style.opacity = "0.7";
-    
-    setTimeout(() => {
-        discordBtn.innerHTML = "CONNECTED";
-        discordBtn.style.background = "#22c55e";
-        discordBtn.style.opacity = "1";
-        addNeuralLog("DISCORD ACCOUNT LINKED: GS_USER_1");
-        addNeuralLog("FETCHING COPIED CODES FROM COMMUNITY CHANNELS...");
-    }, 2000);
-});
 
 // Theme Logic
 themeBtns.forEach(btn => {
@@ -180,49 +99,65 @@ themeBtns.forEach(btn => {
         themeBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         localStorage.setItem('gs-theme', theme);
-        addNeuralLog(`NEURAL INTERFACE THEME: ${theme.toUpperCase()}`);
+        addNeuralLog('Theme changed.');
     });
 });
 
 // Load Persisted Theme
 const savedTheme = localStorage.getItem('gs-theme');
-if (savedTheme) {
+if (['default','emerald','cyber','onyx'].includes(savedTheme)) {
     const targetBtn = document.querySelector(`.theme-btn[data-theme="${savedTheme}"]`);
     if (targetBtn) targetBtn.click();
 }
 
-// IPC Updates
-ipcRenderer.on('game-update', (event, data) => {
+// IPC Updates. No invented confidence or provider connection states.
+ipcRenderer.on('game-update', (_event, data) => {
     updateAgentTelemetry(data);
-
-    if (!data || !data.game || data.game === 'No Game Detected') {
-        if (lastStatus !== 'No Game Detected') {
-            gameTitle.innerText = 'SCANNING...';
-            gameStatus.innerText = 'Searching Systems';
-            document.querySelector('.status-pill').style.opacity = '0.5';
-            neuralGrid.style.animationDuration = '20s';
+    if (!data || typeof data.game!=='string' || !data.game || data.game==='No Game Detected') {
+        if(lastStatus!=='No Game Detected') {
+            gameTitle.textContent='No game detected';
+            gameStatus.textContent='Waiting for a detected game';
+            agentStatus.textContent='No game detected';
+            document.querySelector('.status-pill').style.opacity='0.8';
+            neuralGrid.style.animationDuration='20s';
             stopTimer();
             renderCodes([]);
-            lastStatus = 'No Game Detected';
+            addNeuralLog('Detector reported no game.');
+            lastStatus='No Game Detected';
         }
         return;
     }
-
-    // New Game Detected
-    if (data.game !== lastStatus) {
-        gameTitle.innerText = data.game.toUpperCase();
-        gameStatus.innerText = 'Live Detection';
-        document.querySelector('.status-pill').style.opacity = '1';
-        
-        // Speed up grid on detection
-        neuralGrid.style.animationDuration = '5s';
-        
-        stopTimer();
-        startTimer();
-        
-        lastStatus = data.game;
-        addNeuralLog(`TARGET LOCKED: ${data.game}`);
-        addNeuralLog("INJECTING TELEMETRY STREAM...");
-        addNeuralLog(`RETRIEVING CODES FOR ${data.game.toUpperCase()}...`);
+    if(data.game!==lastStatus) {
+        gameTitle.textContent=safeText(data.game,180);
+        gameStatus.textContent='Detector reported a game';
+        agentStatus.textContent='Game reported';
+        document.querySelector('.status-pill').style.opacity='1';
+        neuralGrid.style.animationDuration='5s';
+        stopTimer();startTimer();
+        lastStatus=data.game;
+        addNeuralLog('Game reported: '+safeText(data.game,180));
     }
+});
+
+// Only local DOM presentation. No new renderer-to-main command surface.
+ipcRenderer.on('pulse-brand', async (_event, settings) => {
+    try {
+        const { validateProduct, applyBrand, accessibleOnColor } = await import('./brand-consumer.mjs');
+        const product = validateProduct(settings);
+        const root = document.documentElement;
+        applyBrand(root, product, { reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches });
+        // Use a verified solid fill, rather than mismatched foreground on a two-color gradient.
+        const box = document.querySelector('.logo-box');
+        if (box) { box.style.background = product.primaryColor; box.style.color = accessibleOnColor(product.primaryColor); }
+        const title = document.getElementById('brand-name');
+        if (title) title.textContent = product.displayName;
+        document.title = product.displayName;
+    } catch { /* keep the local presentation */ }
+});
+// Actual local desktop presentation only: known enum attributes, no new native IPC commands.
+ipcRenderer.on('pulse-ui', async (_event, config) => {
+  try {
+    const {applyPulseUi}=await import('./pulse-ui.mjs');
+    applyPulseUi(document.documentElement,config);
+  } catch { /* preserve built-in UI */ }
 });

@@ -19,6 +19,20 @@ function createWindow() {
     backgroundColor: '#00000000'
   });
 
+  mainWindow.webContents.on('did-finish-load', () => {
+    const windowAtLoad = mainWindow;
+    // Public, presentation-only UI JSON; no renderer navigation or native data.
+    import('./pulse-ui.mjs').then(async ({loadPulseUi}) => {
+      const ui=await loadPulseUi();
+      if(windowAtLoad && !windowAtLoad.isDestroyed()) windowAtLoad.webContents.send('pulse-ui',ui);
+    }).catch(()=>{ /* built-in UI remains */ });
+    import('./pulse-brand.mjs').then(async ({loadPulseBrand}) => {
+      const settings = await loadPulseBrand();
+      if (windowAtLoad && !windowAtLoad.isDestroyed()) {
+        windowAtLoad.webContents.send('pulse-brand', settings);
+      }
+    }).catch(() => { /* local brand defaults remain available */ });
+  });
   mainWindow.loadFile('index.html');
 }
 
